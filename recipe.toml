@@ -1,0 +1,61 @@
+# Recipe defaults. `local.toml` next to this file overrides them for this Mac (copy local.example.toml);
+# an upper-case environment variable overrides both (e.g. CONTEXT=262144 ROPE_YARN=0 PARALLEL=4 python3 -m mac up).
+
+[model]
+# EXL3 4.00 bpw routed MoE (48 layers x 256 experts, 54.30 GiB) + KL-safe BF16 LoRA v2-a05 merged into 8-bit MLX
+# affine g64 backbone (373 linears, 6.78 GiB) + verbatim BF16 27-layer Qwen-VL vision tower (860.8 MiB) = 61.96 GiB.
+# Fidelity vs BF16 base (ornith-ai/Ornith-1.5-122B): AvgKL 0.02829, dPPL -2.66%.
+repo = "BobClawblaw/Ornith-1.5-122B-EXL3-4bpw"
+revision = "15868c8953a954f05cd2e0b27858395aacb7a67d"
+served_name = "Ornith-1.5-122B"
+model_dir = ""                   # optional pre-staged checkpoint directory; empty downloads the pinned HF snapshot
+
+# External DFlash2 speculative drafter (BF16 on disk, prepared 4-bit copies at runtime with drafter_bits = 4).
+# Speculative rejection sampling guarantees bit-exact greedy parity (4/4 verified).
+drafter_repo = "incoai/Ornith-1.5-122B-DFlash2"
+drafter_revision = "a5ed7396f5f9e5b1abf7ff50b7899a3186961432"
+drafter_dir = ""                 # optional pre-staged drafter directory; empty uses pinned HF snapshot
+drafter_bits = 4                 # 4-bit prepared drafter weights (0 for BF16)
+
+[engine]
+# Native Apple Silicon Metal 4 NAX engine on BobClawblaw/TensorFold (4096-row EXL3 MoE NAX + zero-spill RM=4 8-bit
+# prefill + streaming FA2 + chunkwise WY GDN + --rope-yarn static YaRN for Qwen3.5/Qwen3.5-MoE).
+tensorfold_repo = "https://github.com/BobClawblaw/TensorFold.git"
+tensorfold_branch = "feat/qwen4-metal4-unified"
+tensorfold_sha = "d9e384fb6eb9bee2bde4674305dedabf1af104c2"
+tensorfold_src = ""              # optional local TensorFold checkout; `build` adds a detached worktree under tf_cache
+zig = "~/.local/zig-0.17.0/zig"  # Zig 0.17.0 (.zig-version in the checkout); falls back to `zig` on PATH
+binary = ""                      # optional prebuilt tensorfold-native to serve with instead of the pinned build
+lib_dir = ""                     # optional dir with prebuilt libtfgrammar.dylib / libturbojpeg.0.dylib / libwebpdecoder.3.dylib
+build_grammar = true             # build pinned xgrammar v0.2.8 -> ../lib/libtfgrammar.dylib for JSON Schema / regex / tools
+build_codecs = true              # when vision=true, build pinned libjpeg-turbo 3.1.4.1 & libwebp 1.6.0 into ../lib if missing
+
+[local]
+host = "0.0.0.0"
+port = 8888
+hf_cache = "~/.cache/huggingface"
+tf_cache = "~/.cache/tensorfold-ornith-15-122b-exl3-m5-ultra"
+
+[serve]
+profile = "chat"                 # chat (DFlash2 speculative drafts) | reference (--no-drafts, plain target decode)
+vision = true                    # load the verbatim BF16 27-layer Qwen-VL vision tower
+vision_image_tokens = 4096       # max image tokens per image
+vision_max_images = 4            # max images per request
+vision_urls = true               # allow fetching public HTTPS image URLs (loopback/HTTP blocked)
+context = 1048576                # 1M context via static YaRN x4 (262,144 native; set rope_yarn=0 context=262144 for 4 streams)
+rope_yarn = 4.0                  # static YaRN factor over 262,144 (0 disables --rope-yarn)
+parallel = 1                     # 1x 1M stream default (zero paging on 256 GB M5 Ultra; see README for 512K x 2 / 256K x 4)
+drafts = true                    # enable DFlash2 speculative decoding
+drafter = "dflash2"              # dflash2 | none
+thinking = false                 # off by default; requests can enable reasoning_content via chat_template_kwargs
+max_tokens = 50176               # 48K thinking budget + answer headroom
+thinking_budget = 49152          # reasoning token budget when thinking is enabled (0 disables budget)
+temperature = ""                 # empty uses server defaults (0.6, top_k 20, top_p 0.95)
+prompt_cache_gib = 12.0          # in-memory prefix cache budget (GiB)
+keep_warm = 86400                # keep Metal buffers wired for 24h between requests
+loop_guard = false
+dashboard = false
+api_key = ""
+extra_args = ""
+extra_env = ""
+min_ram_gib = 128                # Apple Silicon unified memory floor (256 GB recommended for 1M context; set 0 to bypass)

@@ -1,0 +1,26 @@
+# Copy to local.toml (git-ignored) and adjust for this Mac.
+
+[model]
+# Optional pre-staged local directories (leave empty to use the pinned Hugging Face snapshots):
+# model_dir = "/path/to/Ornith-1.5-122B-EXL3-4bpw"
+# drafter_dir = "/path/to/Ornith-1.5-122B-DFlash2"
+
+[engine]
+# Optional local TensorFold checkout or prebuilt binary:
+# tensorfold_src = "/path/to/TensorFold"
+# zig = "/path/to/zig-0.17.0/zig"
+# binary = "/path/to/tensorfold-native"
+# lib_dir = "/path/to/lib"
+
+[local]
+host = "0.0.0.0"
+port = 8888
+
+[serve]
+# Default: 1M context via YaRN 4x, 1 stream, 12 GiB prompt cache (zero paging on 256 GB M5 Ultra).
+# For 2 concurrent streams at 512K: context = 524288, rope_yarn = 2.0, parallel = 2, prompt_cache_gib = 24.0
+# For 4 concurrent streams at 256K: context = 262144, rope_yarn = 0.0, parallel = 4, prompt_cache_gib = 32.0
+context = 1048576
+rope_yarn = 4.0
+parallel = 1
+prompt_cache_gib = 12.0
