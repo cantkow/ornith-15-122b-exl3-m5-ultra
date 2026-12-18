@@ -1,8 +1,8 @@
 # Run Ornith-1.5-122B Locally on Apple Silicon (EXL3 4bpw + DFlash2 + Vision + 1M Context)
 
-Turnkey macOS serving recipe for **[ornith-ai/Ornith-1.5-122B](https://huggingface.co/ornith-ai/Ornith-1.5-122B)** (Qwen3.5-MoE 122B-A10B with vision) running natively on Apple Silicon Metal 4 via [TensorFold](https://github.com/BobClawblaw/TensorFold/tree/feat/ornith-exl3-metal4) (`feat/ornith-exl3-metal4` @ `4ff5217de9`, rebased onto upstream `ashhart/TensorFold` `main` @ `b333fa36c7`). It serves a local OpenAI-compatible API (`http://0.0.0.0:8888/v1`) with 1M context, vision, tool calling, structured outputs, and toggleable reasoning for Hermes, Open WebUI, Cursor, or any OpenAI client.
+Turnkey macOS serving recipe for **[ornith-ai/Ornith-1.5-122B](https://huggingface.co/ornith-ai/Ornith-1.5-122B)** (Qwen3.5-MoE 122B-A10B with vision) running natively on Apple Silicon Metal 4 via [TensorFold](https://github.com/cantkow/TensorFold/tree/feat/ornith-exl3-metal4) (`feat/ornith-exl3-metal4` @ `4ff5217de9`, rebased onto upstream `ashhart/TensorFold` `main` @ `b333fa36c7`). It serves a local OpenAI-compatible API (`http://0.0.0.0:8888/v1`) with 1M context, vision, tool calling, structured outputs, and toggleable reasoning for Hermes, Open WebUI, Cursor, or any OpenAI client.
 
-> Looking for the abliterated/uncensored build (10/10 thinking logic, 1-2% refusal)? See [BobClawblaw/ornith-15-122b-obliterated-exl3-m5-ultra](https://github.com/BobClawblaw/ornith-15-122b-obliterated-exl3-m5-ultra).
+> Looking for the abliterated/uncensored build (10/10 thinking logic, 1-2% refusal)? See [cantkow/ornith-15-122b-obliterated-exl3-m5-ultra](https://github.com/cantkow/ornith-15-122b-obliterated-exl3-m5-ultra).
 
 ## At a Glance
 
@@ -26,7 +26,7 @@ Turnkey macOS serving recipe for **[ornith-ai/Ornith-1.5-122B](https://huggingfa
 
 ### Start the Server
 ```bash
-git clone https://github.com/BobClawblaw/ornith-15-122b-exl3-m5-ultra.git
+git clone https://github.com/cantkow/ornith-15-122b-exl3-m5-ultra.git
 cd ornith-15-122b-exl3-m5-ultra
 
 # 1. Optional dry-run to inspect the exact serve command (no downloads or GPU usage)
@@ -64,7 +64,7 @@ python3 -m mac down
 
 ## Verified `recipe-harness` Results (`20261212-232507-quick` & `20261212-232938-prefill`)
 
-Live receipts: [Target Dashboard](https://recipes.c21r.com/target/ornith-15-122b-exl3-m5/) | [Quick Gate (`20261212-232507-quick`)](https://recipes.c21r.com/target/ornith-15-122b-exl3-m5/20261212-232507-quick/) | [Prefill (`20261212-232938-prefill`)](https://recipes.c21r.com/target/ornith-15-122b-exl3-m5/20261212-232938-prefill/) | [10-Question Logic Gate](https://recipes.c21r.com/logic/ornith-15-122b-exl3-m5/) | [Ledger Markdown](https://github.com/BobClawblaw/recipe-harness/blob/main/stats/ornith-15-122b-exl3-m5.md)
+Live receipts: [Target Dashboard](https://recipes.c21r.com/target/ornith-15-122b-exl3-m5/) | [Quick Gate (`20261212-232507-quick`)](https://recipes.c21r.com/target/ornith-15-122b-exl3-m5/20261212-232507-quick/) | [Prefill (`20261212-232938-prefill`)](https://recipes.c21r.com/target/ornith-15-122b-exl3-m5/20261212-232938-prefill/) | [10-Question Logic Gate](https://recipes.c21r.com/logic/ornith-15-122b-exl3-m5/) | [Ledger Markdown](https://recipes.c21r.com/raw/recipe-harness/stats/ornith-15-122b-exl3-m5.md)
 
 Served on 1x Apple M5 Ultra (256 GB unified memory, macOS arm64), `engine_commit = 4ff5217de9` (rebased onto upstream `ashhart/TensorFold` `main` `b333fa36c7`), `drafter = incoai/Ornith-1.5-122B-DFlash2@a5ed7396f5f9` (`--drafter-bits 4`), `--context 1048576 --rope-yarn 4 --parallel 1 --prompt-cache-gib 12 --vision`.
 

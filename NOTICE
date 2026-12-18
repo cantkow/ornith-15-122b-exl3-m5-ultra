@@ -5,7 +5,7 @@ This recipe repository is licensed under the MIT License (see LICENSE). It orche
 
 1. Ornith-1.5-122B base weights (`ornith-ai/Ornith-1.5-122B`, MIT License) and the quantized checkpoint (`BobClawblaw/Ornith-1.5-122B-EXL3-4bpw`, MIT License).
 2. Ornith-1.5-122B-DFlash2 speculative drafter (`incoai/Ornith-1.5-122B-DFlash2`).
-3. TensorFold native Metal 4 engine (`BobClawblaw/TensorFold`, branch `feat/qwen4-metal4-unified`, based on `ashhart/TensorFold`).
+3. TensorFold native Metal 4 engine (`cantkow/TensorFold`, branch `feat/qwen4-metal4-unified`, based on `ashhart/TensorFold`).
 4. Optional native runtime libraries built from source by `python3 -m mac build`:
    - xgrammar (`mlc-ai/xgrammar` v0.2.8, Apache-2.0)
    - libjpeg-turbo (`libjpeg-turbo/libjpeg-turbo` 3.1.4.1, IJG / BSD-3-Clause / zlib)
